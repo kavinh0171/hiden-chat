@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secret Calc Chat</title>
+  <meta name="description" content="A secret-entry chat hidden behind a calculator. Firebase Auth + Firestore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">Secret Calc Chat</div>
+      <nav class="actions">
+        <button id="openAuthBtn" class="btn ghost">Sign in / Register</button>
+        <button id="logoutBtn" class="btn danger hidden">Logout</button>
+      </nav>
+    </header>
+
+    <!-- Calculator Lock Screen -->
+    <main id="calculatorScreen" class="calculator-screen">
+      <div class="calc">
+        <div class="display" id="calcDisplay">0</div>
+        <div class="keys">
+          <button data-key="C" class="key small">C</button>
+          <button data-key="(" class="key small">(</button>
+          <button data-key=")" class="key small">)</button>
+          <button data-key="/" class="key op">÷</button>
+
+          <button data-key="7" class="key">7</button>
+          <button data-key="8" class="key">8</button>
+          <button data-key="9" class="key">9</button>
+          <button data-key="*" class="key op">×</button>
+
+          <button data-key="4" class="key">4</button>
+          <button data-key="5" class="key">5</button>
+          <button data-key="6" class="key">6</button>
+          <button data-key="-" class="key op">−</button>
+
+          <button data-key="1" class="key">1</button>
+          <button data-key="2" class="key">2</button>
+          <button data-key="3" class="key">3</button>
+          <button data-key="+" class="key op">+</button>
+
+          <button data-key="0" class="key wide">0</button>
+          <button data-key="." class="key">.</button>
+          <button data-key="=" class="key primary">=</button>
+        </div>
+      </div>
+      <div id="lockHint" class="lock-hint hidden">Enter your numeric passcode and press =</div>
+    </main>
+
+    <!-- Chat UI -->
+    <section id="chatUI" class="chat-ui hidden">
+      <aside class="sidebar">
+        <div class="me card">
+          <div class="me-name" id="meName">Guest</div>
+          <div class="me-status" id="meStatus">Offline</div>
+        </div>
+        <div class="search">
+          <input id="userSearch" type="text" placeholder="Search users..." />
+        </div>
+        <ul id="usersList" class="users-list"></ul>
+      </aside>
+      <div class="chat">
+        <div class="chat-header">
+          <div>
+            <div class="chat-with" id="chatWith">Select a user</div>
+            <div class="chat-status" id="chatWithStatus"></div>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+        <form id="messageForm" class="message-form">
+          <input id="messageInput" type="text" placeholder="Type a message or paste a TikTok link..." autocomplete="off" />
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Auth Modal -->
+  <dialog id="authModal" class="modal">
+    <form method="dialog" class="modal-content" id="authForm">
+      <h3>Welcome</h3>
+      <p class="muted">Sign in or create an account</p>
+
+      <label>Email
+        <input id="email" type="email" required />
+      </label>
+
+      <label>Password
+        <input id="password" type="password" minlength="6" required />
+      </label>
+
+      <label>Username (for new accounts)
+        <input id="username" type="text" placeholder="e.g. artemis" />
+      </label>
+
+      <label>Numeric Passcode (for new accounts)
+        <input id="passcode" type="text" inputmode="numeric" pattern="^\\d{4,10}$" placeholder="4-10 digits" />
+      </label>
+
+      <div class="row">
+        <button id="signInBtn" class="btn primary" type="button">Sign In</button>
+        <button id="registerBtn" class="btn" type="button">Register</button>
+        <button class="btn ghost" value="cancel">Cancel</button>
+      </div>
+
+      <div id="authError" class="error hidden"></div>
+    </form>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="./firebase.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
